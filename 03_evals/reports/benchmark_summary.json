@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "created_at": "2026-12-02T17:14:36+00:00",
+    "steps": 32,
+    "iters": 10,
+    "cli_bin": "/home/sukhrob/Desktop/difussion-sudoku/04_inference_cpp/build/sudoku-cli",
+    "platform": "Linux-7.2.9-1-MANJARO-x86_64-with-glibc2.44",
+    "cpu_count": 12,
+    "torch_version": "2.15.0+cpu",
+    "torch_num_threads": 6,
+    "model": {
+      "path": "/home/sukhrob/Desktop/difussion-sudoku/02_training/artifacts/exports/masked_dit.sdif",
+      "file_size_bytes": 22178816,
+      "model_type": "masked",
+      "d_model": 192,
+      "n_heads": 6,
+      "n_layers": 8,
+      "d_ff": 768,
+      "num_tensors": 119,
+      "source": "trained_export"
+    }
+  },
+  "results": [
+    {
+      "backend": "pytorch_cpu",
+      "label": "PyTorch CPU",
+      "model_type": "masked",
+      "steps": 32,
+      "iters": 10,
+      "forward_ms": 34.0209,
+      "ms_per_puzzle": 1076.4849,
+      "puzzles_per_sec": 0.929,
+      "torch_version": "2.15.0+cpu",
+      "torch_num_threads": 6,
+      "speedup_vs_pytorch": 1.0,
+      "speedup_vs_naive": 27.257
+    },
+    {
+      "backend": "cpp_naive_gemm",
+      "label": "C++20 Naive GEMM",
+      "steps": 32,
+      "iters": 10,
+      "forward_ms": 1012.13,
+      "ms_per_puzzle": 29341.37,
+      "puzzles_per_sec": 0.034,
+      "speedup_vs_pytorch": 0.037,
+      "speedup_vs_naive": 1.0
+    },
+    {
+      "backend": "cpp_optimized_gemm",
+      "label": "C++20 Optimized (Blocked + OpenMP/SIMD)",
+      "steps": 32,
+      "iters": 10,
+      "forward_ms": 18.5263,
+      "ms_per_puzzle": 577.8331,
+      "puzzles_per_sec": 1.731,
+      "speedup_vs_pytorch": 1.863,
+      "speedup_vs_naive": 50.778
+    }
+  ],
+  "raw_cpp_bench": {
+    "d_ff": 768,
+    "d_model": 192,
+    "iters": 10,
+    "model_type": "masked",
+    "n_heads": 6,
+    "n_layers": 8,
+    "naive": {
+      "forward_ms": 1012.13,
+      "fwd_iters": 3,
+      "puzzles_per_sec": 0.03408157,
+      "solve_iters": 1,
+      "solve_ms": 29341.37
+    },
+    "openmp": true,
+    "optimized": {
+      "forward_ms": 18.52627,
+      "fwd_iters": 10,
+      "puzzles_per_sec": 1.730604,
+      "solve_iters": 10,
+      "solve_ms": 577.8331
+    },
+    "speedup_forward": 54.63217,
+    "speedup_solve": 50.77828,
+    "steps": 32,
+    "threads": 6
+  }
+}

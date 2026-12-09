@@ -1,0 +1,853 @@
+{
+  "metadata": {
+    "created_at": "2026-12-02T17:21:06+00:00",
+    "engine": "cpp",
+    "cli_bin": "/home/sukhrob/Desktop/difussion-sudoku/04_inference_cpp/build/sudoku-cli",
+    "split": "test",
+    "num_puzzles": 60,
+    "default_steps": 32,
+    "steps_curve": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "seed": 42,
+    "models": {
+      "masked_dit": {
+        "path": "/home/sukhrob/Desktop/difussion-sudoku/02_training/artifacts/exports/masked_dit.sdif",
+        "file_size_bytes": 22178816,
+        "model_type": "masked",
+        "d_model": 192,
+        "n_heads": 6,
+        "n_layers": 8,
+        "d_ff": 768,
+        "num_tensors": 119,
+        "source": "trained_export"
+      },
+      "continuous_ddpm": {
+        "path": "/home/sukhrob/Desktop/difussion-sudoku/02_training/artifacts/exports/continuous_ddpm.sdif",
+        "file_size_bytes": 22186624,
+        "model_type": "continuous",
+        "d_model": 192,
+        "n_heads": 6,
+        "n_layers": 8,
+        "d_ff": 768,
+        "num_tensors": 120,
+        "source": "trained_export"
+      }
+    }
+  },
+  "experiment_1_model_comparison": {
+    "masked_dit": {
+      "overall": {
+        "count": 60,
+        "solved_count": 45,
+        "exact_board_solve_rate": 0.75,
+        "cell_accuracy": 0.884389,
+        "clue_preservation_rate": 1.0,
+        "constraint_validity_rate": 0.75,
+        "parse_success_rate": 1.0,
+        "avg_conflicts": 0.95,
+        "latency_ms_mean": 609.194,
+        "latency_ms_p50": 583.449,
+        "latency_ms_p95": 725.489
+      },
+      "by_difficulty": {
+        "easy": {
+          "count": 15,
+          "solved_count": 15,
+          "exact_board_solve_rate": 1.0,
+          "cell_accuracy": 1.0,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 1.0,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.0,
+          "latency_ms_mean": 648.342,
+          "latency_ms_p50": 586.383,
+          "latency_ms_p95": 988.614
+        },
+        "medium": {
+          "count": 15,
+          "solved_count": 15,
+          "exact_board_solve_rate": 1.0,
+          "cell_accuracy": 1.0,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 1.0,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.0,
+          "latency_ms_mean": 601.803,
+          "latency_ms_p50": 581.041,
+          "latency_ms_p95": 713.346
+        },
+        "hard": {
+          "count": 15,
+          "solved_count": 8,
+          "exact_board_solve_rate": 0.533333,
+          "cell_accuracy": 0.83912,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.533333,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.2,
+          "latency_ms_mean": 607.223,
+          "latency_ms_p50": 585.529,
+          "latency_ms_p95": 732.839
+        },
+        "extreme": {
+          "count": 15,
+          "solved_count": 7,
+          "exact_board_solve_rate": 0.466667,
+          "cell_accuracy": 0.736842,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.466667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 2.6,
+          "latency_ms_mean": 579.408,
+          "latency_ms_p50": 577.685,
+          "latency_ms_p95": 646.478
+        }
+      },
+      "by_rule": {
+        "classic": {
+          "count": 12,
+          "solved_count": 11,
+          "exact_board_solve_rate": 0.916667,
+          "cell_accuracy": 0.961905,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.916667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.25,
+          "latency_ms_mean": 621.562,
+          "latency_ms_p50": 579.598,
+          "latency_ms_p95": 806.798
+        },
+        "classic+anti_king": {
+          "count": 12,
+          "solved_count": 10,
+          "exact_board_solve_rate": 0.833333,
+          "cell_accuracy": 0.940989,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.833333,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.166667,
+          "latency_ms_mean": 640.265,
+          "latency_ms_p50": 640.617,
+          "latency_ms_p95": 722.989
+        },
+        "classic+anti_knight": {
+          "count": 12,
+          "solved_count": 7,
+          "exact_board_solve_rate": 0.583333,
+          "cell_accuracy": 0.805136,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.583333,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 2.5,
+          "latency_ms_mean": 540.196,
+          "latency_ms_p50": 534.291,
+          "latency_ms_p95": 606.804
+        },
+        "classic+diagonal": {
+          "count": 8,
+          "solved_count": 5,
+          "exact_board_solve_rate": 0.625,
+          "cell_accuracy": 0.788506,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.625,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.375,
+          "latency_ms_mean": 686.724,
+          "latency_ms_p50": 586.537,
+          "latency_ms_p95": 1072.532
+        },
+        "classic+hyper": {
+          "count": 8,
+          "solved_count": 6,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.929385,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.5,
+          "latency_ms_mean": 607.117,
+          "latency_ms_p50": 616.492,
+          "latency_ms_p95": 637.518
+        },
+        "classic+diagonal+anti_king": {
+          "count": 8,
+          "solved_count": 6,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.861991,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.875,
+          "latency_ms_mean": 572.08,
+          "latency_ms_p50": 549.78,
+          "latency_ms_p95": 679.444
+        }
+      },
+      "in_distribution": {
+        "count": 52,
+        "solved_count": 39,
+        "exact_board_solve_rate": 0.75,
+        "cell_accuracy": 0.887934,
+        "clue_preservation_rate": 1.0,
+        "constraint_validity_rate": 0.75,
+        "parse_success_rate": 1.0,
+        "avg_conflicts": 0.961538,
+        "latency_ms_mean": 614.904,
+        "latency_ms_p50": 585.499,
+        "latency_ms_p95": 740.603
+      },
+      "ood_rules": {
+        "count": 8,
+        "solved_count": 6,
+        "exact_board_solve_rate": 0.75,
+        "cell_accuracy": 0.861991,
+        "clue_preservation_rate": 1.0,
+        "constraint_validity_rate": 0.75,
+        "parse_success_rate": 1.0,
+        "avg_conflicts": 0.875,
+        "latency_ms_mean": 572.08,
+        "latency_ms_p50": 549.78,
+        "latency_ms_p95": 679.444
+      },
+      "conflicts_by_rule": {
+        "anti_king": 3,
+        "anti_knight": 9,
+        "classic": 41,
+        "diagonal": 2,
+        "hyper": 2
+      },
+      "wall_seconds": 36.685
+    },
+    "continuous_ddpm": {
+      "overall": {
+        "count": 60,
+        "solved_count": 38,
+        "exact_board_solve_rate": 0.633333,
+        "cell_accuracy": 0.826275,
+        "clue_preservation_rate": 1.0,
+        "constraint_validity_rate": 0.633333,
+        "parse_success_rate": 1.0,
+        "avg_conflicts": 1.333333,
+        "latency_ms_mean": 645.266,
+        "latency_ms_p50": 618.422,
+        "latency_ms_p95": 861.93
+      },
+      "by_difficulty": {
+        "easy": {
+          "count": 15,
+          "solved_count": 15,
+          "exact_board_solve_rate": 1.0,
+          "cell_accuracy": 1.0,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 1.0,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.0,
+          "latency_ms_mean": 656.202,
+          "latency_ms_p50": 627.019,
+          "latency_ms_p95": 888.142
+        },
+        "medium": {
+          "count": 15,
+          "solved_count": 12,
+          "exact_board_solve_rate": 0.8,
+          "cell_accuracy": 0.926617,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.8,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.533333,
+          "latency_ms_mean": 662.873,
+          "latency_ms_p50": 640.229,
+          "latency_ms_p95": 833.044
+        },
+        "hard": {
+          "count": 15,
+          "solved_count": 6,
+          "exact_board_solve_rate": 0.4,
+          "cell_accuracy": 0.726852,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.4,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 2.066667,
+          "latency_ms_mean": 657.027,
+          "latency_ms_p50": 612.279,
+          "latency_ms_p95": 920.568
+        },
+        "extreme": {
+          "count": 15,
+          "solved_count": 5,
+          "exact_board_solve_rate": 0.333333,
+          "cell_accuracy": 0.701008,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.333333,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 2.733333,
+          "latency_ms_mean": 604.961,
+          "latency_ms_p50": 607.14,
+          "latency_ms_p95": 679.865
+        }
+      },
+      "by_rule": {
+        "classic": {
+          "count": 12,
+          "solved_count": 8,
+          "exact_board_solve_rate": 0.666667,
+          "cell_accuracy": 0.853968,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.666667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.916667,
+          "latency_ms_mean": 625.657,
+          "latency_ms_p50": 603.111,
+          "latency_ms_p95": 742.158
+        },
+        "classic+anti_king": {
+          "count": 12,
+          "solved_count": 9,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.891547,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.25,
+          "latency_ms_mean": 619.153,
+          "latency_ms_p50": 598.631,
+          "latency_ms_p95": 719.858
+        },
+        "classic+anti_knight": {
+          "count": 12,
+          "solved_count": 8,
+          "exact_board_solve_rate": 0.666667,
+          "cell_accuracy": 0.830816,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.666667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.75,
+          "latency_ms_mean": 725.791,
+          "latency_ms_p50": 677.458,
+          "latency_ms_p95": 1026.397
+        },
+        "classic+diagonal": {
+          "count": 8,
+          "solved_count": 3,
+          "exact_board_solve_rate": 0.375,
+          "cell_accuracy": 0.726437,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.375,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 2.5,
+          "latency_ms_mean": 581.406,
+          "latency_ms_p50": 553.955,
+          "latency_ms_p95": 759.2
+        },
+        "classic+hyper": {
+          "count": 8,
+          "solved_count": 5,
+          "exact_board_solve_rate": 0.625,
+          "cell_accuracy": 0.829157,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.625,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.75,
+          "latency_ms_mean": 588.966,
+          "latency_ms_p50": 591.293,
+          "latency_ms_p95": 634.44
+        },
+        "classic+diagonal+anti_king": {
+          "count": 8,
+          "solved_count": 5,
+          "exact_board_solve_rate": 0.625,
+          "cell_accuracy": 0.782805,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.625,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.375,
+          "latency_ms_mean": 713.219,
+          "latency_ms_p50": 722.506,
+          "latency_ms_p95": 864.232
+        }
+      },
+      "in_distribution": {
+        "count": 52,
+        "solved_count": 33,
+        "exact_board_solve_rate": 0.634615,
+        "cell_accuracy": 0.833154,
+        "clue_preservation_rate": 1.0,
+        "constraint_validity_rate": 0.634615,
+        "parse_success_rate": 1.0,
+        "avg_conflicts": 1.326923,
+        "latency_ms_mean": 634.811,
+        "latency_ms_p50": 610.414,
+        "latency_ms_p95": 825.079
+      },
+      "ood_rules": {
+        "count": 8,
+        "solved_count": 5,
+        "exact_board_solve_rate": 0.625,
+        "cell_accuracy": 0.782805,
+        "clue_preservation_rate": 1.0,
+        "constraint_validity_rate": 0.625,
+        "parse_success_rate": 1.0,
+        "avg_conflicts": 1.375,
+        "latency_ms_mean": 713.219,
+        "latency_ms_p50": 722.506,
+        "latency_ms_p95": 864.232
+      },
+      "conflicts_by_rule": {
+        "anti_king": 7,
+        "anti_knight": 7,
+        "classic": 61,
+        "diagonal": 3,
+        "hyper": 2
+      },
+      "wall_seconds": 38.868
+    }
+  },
+  "experiment_2_steps_curve": {
+    "steps": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "curve": [
+      {
+        "steps": 1,
+        "masked_dit": {
+          "count": 60,
+          "solved_count": 9,
+          "exact_board_solve_rate": 0.15,
+          "cell_accuracy": 0.742195,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.15,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 21.616667,
+          "latency_ms_mean": 18.921,
+          "latency_ms_p50": 17.809,
+          "latency_ms_p95": 22.581
+        },
+        "continuous_ddpm": {
+          "count": 60,
+          "solved_count": 9,
+          "exact_board_solve_rate": 0.15,
+          "cell_accuracy": 0.719629,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.15,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 23.0,
+          "latency_ms_mean": 18.637,
+          "latency_ms_p50": 18.402,
+          "latency_ms_p95": 22.463
+        }
+      },
+      {
+        "steps": 2,
+        "masked_dit": {
+          "count": 60,
+          "solved_count": 15,
+          "exact_board_solve_rate": 0.25,
+          "cell_accuracy": 0.761669,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.25,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 10.866667,
+          "latency_ms_mean": 39.442,
+          "latency_ms_p50": 38.882,
+          "latency_ms_p95": 47.295
+        },
+        "continuous_ddpm": {
+          "count": 60,
+          "solved_count": 20,
+          "exact_board_solve_rate": 0.333333,
+          "cell_accuracy": 0.746213,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.333333,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 10.766667,
+          "latency_ms_mean": 35.45,
+          "latency_ms_p50": 34.682,
+          "latency_ms_p95": 43.209
+        }
+      },
+      {
+        "steps": 4,
+        "masked_dit": {
+          "count": 60,
+          "solved_count": 31,
+          "exact_board_solve_rate": 0.516667,
+          "cell_accuracy": 0.811128,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.516667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 3.55,
+          "latency_ms_mean": 65.597,
+          "latency_ms_p50": 66.073,
+          "latency_ms_p95": 74.905
+        },
+        "continuous_ddpm": {
+          "count": 60,
+          "solved_count": 28,
+          "exact_board_solve_rate": 0.466667,
+          "cell_accuracy": 0.760124,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.466667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 4.933333,
+          "latency_ms_mean": 68.042,
+          "latency_ms_p50": 70.049,
+          "latency_ms_p95": 73.912
+        }
+      },
+      {
+        "steps": 8,
+        "masked_dit": {
+          "count": 60,
+          "solved_count": 37,
+          "exact_board_solve_rate": 0.616667,
+          "cell_accuracy": 0.86306,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.616667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.516667,
+          "latency_ms_mean": 137.331,
+          "latency_ms_p50": 137.271,
+          "latency_ms_p95": 181.369
+        },
+        "continuous_ddpm": {
+          "count": 60,
+          "solved_count": 31,
+          "exact_board_solve_rate": 0.516667,
+          "cell_accuracy": 0.77527,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.516667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 2.283333,
+          "latency_ms_mean": 126.292,
+          "latency_ms_p50": 125.14,
+          "latency_ms_p95": 152.058
+        }
+      },
+      {
+        "steps": 16,
+        "masked_dit": {
+          "count": 60,
+          "solved_count": 45,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.892427,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.083333,
+          "latency_ms_mean": 274.539,
+          "latency_ms_p50": 242.675,
+          "latency_ms_p95": 382.313
+        },
+        "continuous_ddpm": {
+          "count": 60,
+          "solved_count": 32,
+          "exact_board_solve_rate": 0.533333,
+          "cell_accuracy": 0.792581,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.533333,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.6,
+          "latency_ms_mean": 235.963,
+          "latency_ms_p50": 223.7,
+          "latency_ms_p95": 294.531
+        }
+      },
+      {
+        "steps": 32,
+        "masked_dit": {
+          "count": 60,
+          "solved_count": 45,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.884389,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.95,
+          "latency_ms_mean": 609.194,
+          "latency_ms_p50": 583.449,
+          "latency_ms_p95": 725.489
+        },
+        "continuous_ddpm": {
+          "count": 60,
+          "solved_count": 38,
+          "exact_board_solve_rate": 0.633333,
+          "cell_accuracy": 0.826275,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.633333,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.333333,
+          "latency_ms_mean": 645.266,
+          "latency_ms_p50": 618.422,
+          "latency_ms_p95": 861.93
+        }
+      },
+      {
+        "steps": 64,
+        "masked_dit": {
+          "count": 60,
+          "solved_count": 46,
+          "exact_board_solve_rate": 0.766667,
+          "cell_accuracy": 0.883462,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.766667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.65,
+          "latency_ms_mean": 956.127,
+          "latency_ms_p50": 913.675,
+          "latency_ms_p95": 1151.456
+        },
+        "continuous_ddpm": {
+          "count": 60,
+          "solved_count": 39,
+          "exact_board_solve_rate": 0.65,
+          "cell_accuracy": 0.835549,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.65,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.183333,
+          "latency_ms_mean": 1014.735,
+          "latency_ms_p50": 952.555,
+          "latency_ms_p95": 1199.045
+        }
+      }
+    ]
+  },
+  "experiment_3_strategy_ablation": {
+    "steps": 32,
+    "strategies": [
+      {
+        "label": "random",
+        "strategy": "random",
+        "constraint_guidance": false,
+        "overall": {
+          "count": 60,
+          "solved_count": 24,
+          "exact_board_solve_rate": 0.4,
+          "cell_accuracy": 0.717774,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.4,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 2.883333,
+          "latency_ms_mean": 508.421,
+          "latency_ms_p50": 477.433,
+          "latency_ms_p95": 651.874
+        },
+        "in_distribution": {
+          "count": 52,
+          "solved_count": 20,
+          "exact_board_solve_rate": 0.384615,
+          "cell_accuracy": 0.711779,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.384615,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 2.846154,
+          "latency_ms_mean": 506.596,
+          "latency_ms_p50": 471.366,
+          "latency_ms_p95": 653.442
+        },
+        "ood_rules": {
+          "count": 8,
+          "solved_count": 4,
+          "exact_board_solve_rate": 0.5,
+          "cell_accuracy": 0.755656,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.5,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 3.125,
+          "latency_ms_mean": 520.282,
+          "latency_ms_p50": 537.384,
+          "latency_ms_p95": 584.281
+        }
+      },
+      {
+        "label": "confidence",
+        "strategy": "confidence",
+        "constraint_guidance": false,
+        "overall": {
+          "count": 60,
+          "solved_count": 46,
+          "exact_board_solve_rate": 0.766667,
+          "cell_accuracy": 0.89459,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.766667,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.783333,
+          "latency_ms_mean": 556.486,
+          "latency_ms_p50": 565.058,
+          "latency_ms_p95": 721.94
+        },
+        "in_distribution": {
+          "count": 52,
+          "solved_count": 40,
+          "exact_board_solve_rate": 0.769231,
+          "cell_accuracy": 0.899749,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.769231,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.769231,
+          "latency_ms_mean": 559.162,
+          "latency_ms_p50": 565.058,
+          "latency_ms_p95": 740.687
+        },
+        "ood_rules": {
+          "count": 8,
+          "solved_count": 6,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.861991,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.875,
+          "latency_ms_mean": 539.089,
+          "latency_ms_p50": 538.729,
+          "latency_ms_p95": 622.602
+        }
+      },
+      {
+        "label": "entropy",
+        "strategy": "entropy",
+        "constraint_guidance": false,
+        "overall": {
+          "count": 60,
+          "solved_count": 45,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.902318,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.716667,
+          "latency_ms_mean": 533.311,
+          "latency_ms_p50": 549.245,
+          "latency_ms_p95": 610.3
+        },
+        "in_distribution": {
+          "count": 52,
+          "solved_count": 39,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.9087,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.692308,
+          "latency_ms_mean": 540.895,
+          "latency_ms_p50": 557.763,
+          "latency_ms_p95": 610.481
+        },
+        "ood_rules": {
+          "count": 8,
+          "solved_count": 6,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.861991,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.875,
+          "latency_ms_mean": 484.015,
+          "latency_ms_p50": 458.178,
+          "latency_ms_p95": 566.448
+        }
+      },
+      {
+        "label": "margin",
+        "strategy": "margin",
+        "constraint_guidance": false,
+        "overall": {
+          "count": 60,
+          "solved_count": 45,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.884389,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.95,
+          "latency_ms_mean": 609.194,
+          "latency_ms_p50": 583.449,
+          "latency_ms_p95": 725.489
+        },
+        "in_distribution": {
+          "count": 52,
+          "solved_count": 39,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.887934,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.961538,
+          "latency_ms_mean": 614.904,
+          "latency_ms_p50": 585.499,
+          "latency_ms_p95": 740.603
+        },
+        "ood_rules": {
+          "count": 8,
+          "solved_count": 6,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.861991,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 0.875,
+          "latency_ms_mean": 572.08,
+          "latency_ms_p50": 549.78,
+          "latency_ms_p95": 679.444
+        }
+      },
+      {
+        "label": "margin+guidance",
+        "strategy": "margin",
+        "constraint_guidance": true,
+        "overall": {
+          "count": 60,
+          "solved_count": 44,
+          "exact_board_solve_rate": 0.733333,
+          "cell_accuracy": 0.880062,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.733333,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.483333,
+          "latency_ms_mean": 527.671,
+          "latency_ms_p50": 541.947,
+          "latency_ms_p95": 600.461
+        },
+        "in_distribution": {
+          "count": 52,
+          "solved_count": 38,
+          "exact_board_solve_rate": 0.730769,
+          "cell_accuracy": 0.88865,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.730769,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 1.365385,
+          "latency_ms_mean": 525.295,
+          "latency_ms_p50": 540.476,
+          "latency_ms_p95": 600.283
+        },
+        "ood_rules": {
+          "count": 8,
+          "solved_count": 6,
+          "exact_board_solve_rate": 0.75,
+          "cell_accuracy": 0.825792,
+          "clue_preservation_rate": 1.0,
+          "constraint_validity_rate": 0.75,
+          "parse_success_rate": 1.0,
+          "avg_conflicts": 2.25,
+          "latency_ms_mean": 543.119,
+          "latency_ms_p50": 568.487,
+          "latency_ms_p95": 599.995
+        }
+      }
+    ]
+  }
+}

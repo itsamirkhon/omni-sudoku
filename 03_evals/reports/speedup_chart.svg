@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400" role="img" aria-label="Stage 3 Inference Speed Benchmark: PyTorch CPU vs C++20 Engine">
+  <rect width="920" height="400" fill="#ffffff" rx="10"/>
+  <text x="68" y="30" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Stage 3 Inference Speed Benchmark: PyTorch CPU vs C++20 Engine</text>
+  <text x="68" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Model: masked_dit.sdif (d_model=192, layers=8, heads=6) | 32 diffusion steps</text>
+  <text x="256.0" y="76.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Latency (ms / puzzle, lower is better)</text>
+  <rect x="68.0" y="88" width="376.0" height="244" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="4"/>
+  <line x1="68.0" y1="332.0" x2="444.0" y2="332.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="none"/>
+  <text x="60.0" y="336.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">0</text>
+  <line x1="68.0" y1="271.0" x2="444.0" y2="271.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="275.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">8656</text>
+  <line x1="68.0" y1="210.0" x2="444.0" y2="210.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="214.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">17311</text>
+  <line x1="68.0" y1="149.0" x2="444.0" y2="149.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="153.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">25967</text>
+  <line x1="68.0" y1="88.0" x2="444.0" y2="88.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60.0" y="92.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">34623</text>
+  <rect x="95.6" y="324.4" width="70.2" height="7.6" fill="#64748b" rx="4"/>
+  <text x="130.7" y="317.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">1076.48 ms</text>
+  <text x="130.7" y="350.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">PyTorch CPU</text>
+  <rect x="220.9" y="125.2" width="70.2" height="206.8" fill="#f97316" rx="4"/>
+  <text x="256.0" y="118.2" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">29341.37 ms</text>
+  <text x="256.0" y="350.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">C++20 Naive</text>
+  <text x="256.0" y="364.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">GEMM</text>
+  <rect x="346.2" y="327.9" width="70.2" height="4.1" fill="#2563eb" rx="4"/>
+  <text x="381.3" y="320.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">577.83 ms</text>
+  <text x="381.3" y="350.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">C++20 Optimized</text>
+  <text x="381.3" y="364.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">(Blocked+OMP)</text>
+  <text x="704.0" y="76.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Speedup vs PyTorch CPU (higher is better)</text>
+  <rect x="516.0" y="88" width="376.0" height="244" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="4"/>
+  <line x1="516.0" y1="332.0" x2="892.0" y2="332.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="none"/>
+  <text x="508.0" y="336.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">0.0</text>
+  <line x1="516.0" y1="271.0" x2="892.0" y2="271.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="508.0" y="275.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">0.6</text>
+  <line x1="516.0" y1="210.0" x2="892.0" y2="210.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="508.0" y="214.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">1.1</text>
+  <line x1="516.0" y1="149.0" x2="892.0" y2="149.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="508.0" y="153.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">1.7</text>
+  <line x1="516.0" y1="88.0" x2="892.0" y2="88.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="508.0" y="92.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">2.2</text>
+  <rect x="543.6" y="222.9" width="70.2" height="109.1" fill="#64748b" rx="4"/>
+  <text x="578.7" y="215.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">1.00x</text>
+  <text x="578.7" y="380.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">0.9 puz/s</text>
+  <text x="578.7" y="350.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">PyTorch CPU</text>
+  <rect x="668.9" y="328.0" width="70.2" height="4.0" fill="#f97316" rx="4"/>
+  <text x="704.0" y="321.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">0.04x</text>
+  <text x="704.0" y="380.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">0.0 puz/s</text>
+  <text x="704.0" y="350.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">C++20 Naive</text>
+  <text x="704.0" y="364.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">GEMM</text>
+  <rect x="794.2" y="128.7" width="70.2" height="203.3" fill="#2563eb" rx="4"/>
+  <text x="829.3" y="121.7" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">1.86x</text>
+  <text x="829.3" y="380.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#475569">1.7 puz/s</text>
+  <text x="829.3" y="350.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">C++20 Optimized</text>
+  <text x="829.3" y="364.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">(Blocked+OMP)</text>
+</svg>
