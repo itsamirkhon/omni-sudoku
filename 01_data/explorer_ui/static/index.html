@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Diffusion Sudoku — Dataset &amp; Benchmark Explorer</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Diffusion Sudoku Explorer</h1>
+        <p class="subtitle">Rule-Conditioned Dataset Audit, Puzzle Inspector &amp; Benchmark Suite</p>
+      </div>
+      <div class="header-badges" id="header-badges">
+        <span class="badge badge-neutral" id="badge-dataset-status">Loading dataset…</span>
+        <span class="badge badge-neutral" id="badge-leakage">Checking leakage…</span>
+      </div>
+    </div>
+    <nav class="tab-bar" aria-label="Explorer sections">
+      <div class="tablist" role="tablist" focusgroup="tablist nomemory" id="main-tablist">
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-overview"
+          aria-selected="true"
+          aria-controls="panel-overview"
+          tabindex="0"
+          data-tab="overview"
+        >Overview &amp; Audit</button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-browser"
+          aria-selected="false"
+          aria-controls="panel-browser"
+          tabindex="-1"
+          data-tab="browser"
+        >Dataset Browser</button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-benchmark"
+          aria-selected="false"
+          aria-controls="panel-benchmark"
+          tabindex="-1"
+          data-tab="benchmark"
+        >Run Benchmark</button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-leaderboard"
+          aria-selected="false"
+          aria-controls="panel-leaderboard"
+          tabindex="-1"
+          data-tab="leaderboard"
+        >Leaderboard &amp; Error Inspector</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <div id="global-toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- TAB 1: OVERVIEW & AUDIT -->
+    <section
+      id="panel-overview"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-overview"
+      data-panel="overview"
+    >
+      <div class="panel-inner">
+        <div class="section-header">
+          <h2>Dataset Overview &amp; Leakage Audit</h2>
+          <button type="button" class="btn btn-secondary" id="btn-refresh-overview">Refresh Audit</button>
+        </div>
+
+        <div id="overview-empty" class="empty-state" hidden>
+          <h3>Dataset Artifacts Not Found</h3>
+          <p>Run <code>sudoku-build-data --profile quick</code> to generate <code>dataset.sqlite</code>, NPZ splits, and the audit report.</p>
+        </div>
+
+        <div id="overview-content">
+          <div class="kpi-grid" id="overview-kpis"></div>
+
+          <div class="charts-grid">
+            <article class="card">
+              <h3>Rule Families Distribution</h3>
+              <div id="chart-rules" class="bar-chart"></div>
+            </article>
+            <article class="card">
+              <h3>Difficulty Tiers</h3>
+              <div id="chart-difficulty" class="bar-chart"></div>
+            </article>
+            <article class="card">
+              <h3>Clue Count Histogram</h3>
+              <div id="chart-clues" class="bar-chart"></div>
+            </article>
+            <article class="card">
+              <h3>Digit Balance (1–9)</h3>
+              <div id="chart-digits" class="bar-chart"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <h3>Split &amp; Leakage Summary</h3>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Split summary table">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Split</th>
+                    <th scope="col">Puzzles</th>
+                    <th scope="col">Unique Solutions</th>
+                    <th scope="col">OOD Rule Combos</th>
+                    <th scope="col">Mean Clues</th>
+                    <th scope="col">Leakage Overlap</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-splits-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DATASET BROWSER -->
+    <section
+      id="panel-browser"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-browser"
+      data-panel="browser"
+      hidden="until-found"
+    >
+      <div class="panel-inner">
+        <div class="section-header">
+          <h2>Dataset Browser &amp; Rule-Aware Inspector</h2>
+          <span class="muted" id="browser-total-label">0 puzzles</span>
+        </div>
+
+        <form id="browser-filters" class="card filter-form">
+          <fieldset class="fieldset filter-grid">
+            <legend class="sr-only">Filter puzzles</legend>
+            <div class="field">
+              <label for="filter-split">Split</label>
+              <select id="filter-split" name="split">
+                <option value="">All splits</option>
+                <option value="train">train</option>
+                <option value="val">val</option>
+                <option value="test">test</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-rule">Rule Family</label>
+              <select id="filter-rule" name="rule_key">
+                <option value="">All rules</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-difficulty">Difficulty</label>
+              <select id="filter-difficulty" name="difficulty">
+                <option value="">All tiers</option>
+                <option value="easy">easy</option>
+                <option value="medium">medium</option>
+                <option value="hard">hard</option>
+                <option value="extreme">extreme</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-ood">OOD Rules</label>
+              <select id="filter-ood" name="is_ood_rules">
+                <option value="">All</option>
+                <option value="false">In-Distribution</option>
+                <option value="true">OOD Combo Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-min-clues">Min Clues</label>
+              <input id="filter-min-clues" name="min_clues" type="number" min="0" max="81" placeholder="17">
+            </div>
+            <div class="field">
+              <label for="filter-max-clues">Max Clues</label>
+              <input id="filter-max-clues" name="max_clues" type="number" min="0" max="81" placeholder="81">
+            </div>
+            <div class="field">
+              <label for="filter-search">Search ID / Source</label>
+              <input id="filter-search" name="search" type="search" placeholder="puzzle id or source">
+            </div>
+            <div class="field">
+              <label for="filter-sort">Sort By</label>
+              <select id="filter-sort" name="sort_by">
+                <option value="id">ID</option>
+                <option value="num_clues">Clues</option>
+                <option value="difficulty">Difficulty</option>
+                <option value="rule_key">Rule Family</option>
+                <option value="backtracks">Backtracks</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-dir">Direction</label>
+              <select id="filter-dir" name="sort_dir">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+              </select>
+            </div>
+            <div class="field field-actions">
+              <button type="submit" class="btn btn-primary">Apply</button>
+              <button type="button" class="btn btn-secondary" id="btn-reset-filters">Reset</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="browser-layout">
+          <div class="card browser-list-card">
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Puzzles list">
+              <table class="data-table interactive-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Split</th>
+                    <th scope="col">Rules</th>
+                    <th scope="col">Difficulty</th>
+                    <th scope="col">Clues</th>
+                    <th scope="col">Backtracks</th>
+                  </tr>
+                </thead>
+                <tbody id="browser-table-body"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar">
+              <button type="button" class="btn btn-secondary" id="btn-browser-prev">Previous</button>
+              <span class="muted" id="browser-page-info">Page 1</span>
+              <button type="button" class="btn btn-secondary" id="btn-browser-next">Next</button>
+            </div>
+          </div>
+
+          <aside class="card inspector-card" aria-label="Puzzle inspector">
+            <div id="inspector-empty" class="empty-state compact">
+              <p>Select any puzzle from the table to inspect its rule graph, candidates, diffusion encoding, and canonical LLM prompt.</p>
+            </div>
+            <div id="inspector-content" hidden>
+              <div class="inspector-header">
+                <div>
+                  <h3 id="inspector-title">Puzzle</h3>
+                  <div class="chip-row" id="inspector-meta"></div>
+                </div>
+                <div class="segmented" role="group" aria-label="Board display mode" id="board-mode-group">
+                  <button type="button" class="seg-btn" data-mode="puzzle" aria-pressed="true">Puzzle</button>
+                  <button type="button" class="seg-btn" data-mode="solution" aria-pressed="false">Solution</button>
+                  <button type="button" class="seg-btn" data-mode="candidates" aria-pressed="false">Candidates</button>
+                </div>
+              </div>
+
+              <div class="board-stage">
+                <div id="inspector-board" class="sudoku-board" role="grid" aria-label="9 by 9 Sudoku board"></div>
+                <div class="board-legend">
+                  <span class="legend-item"><span class="swatch swatch-diag"></span>Diagonal</span>
+                  <span class="legend-item"><span class="swatch swatch-hyper"></span>Hyper Window</span>
+                  <span class="legend-item"><span class="swatch swatch-peer"></span>Active Peer</span>
+                </div>
+                <div id="inspector-cell-status" class="cell-status muted">Hover or focus a cell to highlight rule-aware peers.</div>
+              </div>
+
+              <div class="subcard">
+                <h4>Diffusion Rule Conditioning</h4>
+                <div id="inspector-diffusion" class="kv-grid"></div>
+                <div id="inspector-edge-channels" class="bar-chart compact-bars"></div>
+              </div>
+
+              <div class="subcard">
+                <div class="subcard-header">
+                  <h4>Canonical LLM Prompt</h4>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-prompt">Copy Prompt</button>
+                </div>
+                <div id="inspector-prompt" class="prompt-viewer"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RUN BENCHMARK -->
+    <section
+      id="panel-benchmark"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-benchmark"
+      data-panel="benchmark"
+      hidden="until-found"
+    >
+      <div class="panel-inner">
+        <div class="section-header">
+          <h2>Run Benchmark &amp; Upload Predictions</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="card">
+            <h3>Run Adapter Evaluation</h3>
+            <form id="benchmark-run-form" class="stack-form">
+              <fieldset class="fieldset">
+                <legend>Model &amp; Adapter</legend>
+                <div class="field">
+                  <label for="run-adapter">Adapter</label>
+                  <select id="run-adapter" name="adapter_type" required></select>
+                  <p class="field-hint" id="run-adapter-desc"></p>
+                </div>
+                <div class="field">
+                  <label for="run-model-name">Model Name (optional)</label>
+                  <input id="run-model-name" name="model_name" type="text" placeholder="e.g. gpt-4o-mini or my-diffusion-v1">
+                </div>
+                <div id="adapter-dynamic-fields" class="stack-fields"></div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>Evaluation Subset</legend>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="run-split">Split</label>
+                    <select id="run-split" name="split">
+                      <option value="test" selected>test</option>
+                      <option value="val">val</option>
+                      <option value="train">train</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="run-rule">Rule Family</label>
+                    <select id="run-rule" name="rule_key">
+                      <option value="">All rules</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="run-difficulty">Difficulty</label>
+                    <select id="run-difficulty" name="difficulty">
+                      <option value="">All tiers</option>
+                      <option value="easy">easy</option>
+                      <option value="medium">medium</option>
+                      <option value="hard">hard</option>
+                      <option value="extreme">extreme</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="run-ood">OOD Filter</label>
+                    <select id="run-ood" name="is_ood_rules">
+                      <option value="">All</option>
+                      <option value="false">In-Distribution</option>
+                      <option value="true">OOD Only</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="run-limit">Limit (0 = all)</label>
+                    <input id="run-limit" name="limit" type="number" min="0" value="50">
+                  </div>
+                  <div class="field">
+                    <label for="run-seed">Sample Seed</label>
+                    <input id="run-seed" name="seed" type="number" value="42">
+                  </div>
+                </div>
+                <div class="field checkbox-field">
+                  <label>
+                    <input id="run-stratified" name="stratified" type="checkbox" checked>
+                    <span>Stratified sampling across rule families &amp; difficulties</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="btn-start-run">Start Benchmark Run</button>
+              </div>
+            </form>
+
+            <div id="live-run-panel" class="subcard live-run-panel" hidden>
+              <div class="subcard-header">
+                <h4>Live Evaluation Progress</h4>
+                <span class="badge badge-info" id="live-run-status">running</span>
+              </div>
+              <div class="progress-meta">
+                <span id="live-run-label">Starting…</span>
+                <span id="live-run-counts">0 / 0</span>
+              </div>
+              <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="live-progress-bar">
+                <div class="bar-fill" id="live-progress-fill"></div>
+              </div>
+              <div class="kv-grid compact-kv" id="live-run-metrics"></div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-danger btn-sm" id="btn-cancel-run">Cancel Run</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-open-live-run" hidden>Inspect in Leaderboard</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Upload Offline Predictions</h3>
+            <p class="muted">Evaluate a saved <code>.jsonl</code>, <code>.json</code>, or <code>.csv</code> predictions file containing <code>puzzle_id</code> (or <code>id</code>) and <code>predicted_grid</code> / <code>prediction</code> / <code>raw_output</code>.</p>
+            <form id="upload-run-form" class="stack-form">
+              <fieldset class="fieldset">
+                <legend>Prediction File</legend>
+                <div class="field">
+                  <label for="upload-model-name">Model Name</label>
+                  <input id="upload-model-name" name="model_name" type="text" required placeholder="e.g. diffusion-dit-v2-checkpoint-50k">
+                </div>
+                <div class="field">
+                  <label for="upload-split">Split Label (optional)</label>
+                  <select id="upload-split" name="split">
+                    <option value="test" selected>test</option>
+                    <option value="val">val</option>
+                    <option value="train">train</option>
+                    <option value="custom">custom</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="upload-file">Predictions File (.jsonl, .json, .csv)</label>
+                  <input id="upload-file" name="file" type="file" accept=".jsonl,.json,.csv" required>
+                </div>
+              </fieldset>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="btn-upload-run">Upload &amp; Evaluate</button>
+              </div>
+            </form>
+            <div id="upload-result-box" class="subcard" hidden></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LEADERBOARD & ERROR INSPECTOR -->
+    <section
+      id="panel-leaderboard"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-leaderboard"
+      data-panel="leaderboard"
+      hidden="until-found"
+    >
+      <div class="panel-inner">
+        <div class="section-header">
+          <h2>Leaderboard &amp; Error Inspector</h2>
+          <button type="button" class="btn btn-secondary" id="btn-refresh-runs">Refresh Runs</button>
+        </div>
+
+        <article class="card">
+          <h3>Persisted Benchmark Runs</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Leaderboard runs table">
+            <table class="data-table interactive-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model / Run</th>
+                  <th scope="col">Adapter</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">N</th>
+                  <th scope="col">Exact Solve</th>
+                  <th scope="col">Cell Acc</th>
+                  <th scope="col">Clue Pres</th>
+                  <th scope="col">Validity</th>
+                  <th scope="col">Parse OK</th>
+                  <th scope="col">Mean ms</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="runs-table-body"></tbody>
+            </table>
+          </div>
+          <div id="runs-empty" class="empty-state compact" hidden>
+            <p>No benchmark runs recorded yet. Launch one from the <strong>Run Benchmark</strong> tab.</p>
+          </div>
+        </article>
+
+        <div id="run-detail-section" hidden>
+          <div class="section-header">
+            <h3 id="run-detail-title">Run Details</h3>
+            <span class="muted" id="run-detail-subtitle"></span>
+          </div>
+
+          <div class="kpi-grid" id="run-detail-kpis"></div>
+
+          <div class="charts-grid">
+            <article class="card">
+              <h3>Exact Solve Rate by Rule Family</h3>
+              <div id="run-chart-rules" class="bar-chart"></div>
+            </article>
+            <article class="card">
+              <h3>Exact Solve Rate by Difficulty</h3>
+              <div id="run-chart-difficulty" class="bar-chart"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="subcard-header">
+              <h3>Predictions &amp; 9x9 Error Diff Inspector</h3>
+              <span class="muted" id="preds-total-label">0 items</span>
+            </div>
+
+            <form id="preds-filter-form" class="filter-form inline-filters">
+              <fieldset class="fieldset filter-grid compact-grid">
+                <legend class="sr-only">Filter predictions</legend>
+                <div class="field">
+                  <label for="pred-filter-outcome">Outcome</label>
+                  <select id="pred-filter-outcome" name="outcome">
+                    <option value="">All</option>
+                    <option value="failed">Failed</option>
+                    <option value="solved">Solved</option>
+                    <option value="parse_error">Parse Error</option>
+                    <option value="clue_violation">Clue Violation</option>
+                    <option value="conflict">Rule Conflict</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pred-filter-rule">Rule Family</label>
+                  <select id="pred-filter-rule" name="rule_key">
+                    <option value="">All rules</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pred-filter-difficulty">Difficulty</label>
+                  <select id="pred-filter-difficulty" name="difficulty">
+                    <option value="">All tiers</option>
+                    <option value="easy">easy</option>
+                    <option value="medium">medium</option>
+                    <option value="hard">hard</option>
+                    <option value="extreme">extreme</option>
+                  </select>
+                </div>
+                <div class="field field-actions">
+                  <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+              </fieldset>
+            </form>
+
+            <div class="browser-layout">
+              <div>
+                <div class="table-wrapper" tabindex="0" role="region" aria-label="Run predictions table">
+                  <table class="data-table interactive-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Puzzle ID</th>
+                        <th scope="col">Rules</th>
+                        <th scope="col">Outcome</th>
+                        <th scope="col">Cell Acc</th>
+                        <th scope="col">Conflicts</th>
+                        <th scope="col">Latency</th>
+                      </tr>
+                    </thead>
+                    <tbody id="preds-table-body"></tbody>
+                  </table>
+                </div>
+                <div class="pagination-bar">
+                  <button type="button" class="btn btn-secondary" id="btn-preds-prev">Previous</button>
+                  <span class="muted" id="preds-page-info">Page 1</span>
+                  <button type="button" class="btn btn-secondary" id="btn-preds-next">Next</button>
+                </div>
+              </div>
+
+              <aside class="error-inspector" aria-label="Error diff inspector">
+                <div id="diff-empty" class="empty-state compact">
+                  <p>Select a prediction to inspect cell-level diffs, rule conflicts, and raw model output.</p>
+                </div>
+                <div id="diff-content" hidden>
+                  <div class="chip-row" id="diff-meta"></div>
+                  <div id="diff-board" class="sudoku-board" role="grid" aria-label="9 by 9 Error Diff board"></div>
+                  <div class="board-legend">
+                    <span class="legend-item"><span class="swatch swatch-correct"></span>Correct</span>
+                    <span class="legend-item"><span class="swatch swatch-wrong"></span>Wrong / Clue Broken</span>
+                    <span class="legend-item"><span class="swatch swatch-conflict"></span>Conflict Cell</span>
+                  </div>
+
+                  <div class="subcard">
+                    <h4>Rule-Tagged Conflicts</h4>
+                    <ul id="diff-conflicts" class="conflict-list"></ul>
+                  </div>
+
+                  <div class="subcard">
+                    <h4>Raw Model Output</h4>
+                    <pre id="diff-raw-output" class="code-block"></pre>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

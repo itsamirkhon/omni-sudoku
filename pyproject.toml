@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffusion-sudoku"
+version = "0.1.0"
+description = "Rule-conditioned multi-variant Sudoku dataset pipeline, solver/generator, diffusion training, and benchmark suite."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=1.26.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
+    "python-multipart>=0.0.12",
+]
+
+[project.optional-dependencies]
+hf = [
+    "datasets>=3.0.0",
+]
+train = [
+    "torch>=2.4.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+sudoku-build-data = "dataset_pipeline.cli:main"
+sudoku-eval = "benchmark_core.cli:main"
+sudoku-explorer = "explorer_ui.server:main"
+sudoku-train = "train_runner.cli:main"
+sudoku-export-sdif = "export_sdif.cli:main"
+
+[tool.setuptools]
+packages = [
+    "rules",
+    "solver_generator",
+    "dataset_pipeline",
+    "benchmark_core",
+    "benchmark_core.adapters",
+    "explorer_ui",
+    "backbone",
+    "masked_diffusion",
+    "continuous_ddpm",
+    "export_sdif",
+    "train_runner",
+    "weight_space",
+]
+
+[tool.setuptools.package-dir]
+rules = "01_data/rules"
+solver_generator = "01_data/solver_generator"
+dataset_pipeline = "01_data/dataset_pipeline"
+benchmark_core = "01_data/benchmark_core"
+explorer_ui = "01_data/explorer_ui"
+backbone = "02_training/backbone"
+masked_diffusion = "02_training/masked_diffusion"
+continuous_ddpm = "02_training/continuous_ddpm"
+export_sdif = "02_training/export_sdif"
+train_runner = "02_training/train_runner"
+weight_space = "02_training/weight_space"
+
+[tool.setuptools.package-data]
+explorer_ui = ["static/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["01_data", "02_training"]
+testpaths = ["01_data/tests", "02_training/tests", "03_evals/parity"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

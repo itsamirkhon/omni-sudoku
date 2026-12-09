@@ -1,0 +1,46 @@
+# Python / packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Test & lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated dataset, benchmark, and training artifacts
+01_data/artifacts/*.sqlite
+01_data/artifacts/*.sqlite-wal
+01_data/artifacts/*.sqlite-shm
+01_data/artifacts/*.npz
+01_data/artifacts/*.json
+02_training/artifacts/*
+!02_training/artifacts/exports/
+02_training/artifacts/exports/*
+!02_training/artifacts/exports/masked_dit.sdif
+!02_training/artifacts/exports/continuous_ddpm.sdif
+!02_training/artifacts/exports/masked_parity_fixture.json
+!02_training/artifacts/exports/continuous_parity_fixture.json
+
+# Build artifacts, IDE configs, and binary submission deliverables
+.vscode/
+04_inference_cpp/build/
+pres_v5_final.pdf
+Diffusion_Sudoku_Speech_Script.pdf
+OmniSudoku_Report.pdf
+OmniSudoku_Slides.pdf
+OmniSudoku_Slides.pptx
+
+# Local environment & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
