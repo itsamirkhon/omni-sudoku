@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "source": "01_data/artifacts/dataset.sqlite (test split, verified unique)",
+  "samples": [
+    {
+      "id": "cls_000002",
+      "name": "Classic \u2014 Easy",
+      "split": "test",
+      "rule_key": "classic",
+      "rules": [
+        "classic"
+      ],
+      "is_ood": false,
+      "difficulty": "easy",
+      "num_clues": 39,
+      "solved_by_logic_only": true,
+      "puzzle": "390271040000609018000085920801000204573012896902800000007008000200000083480090150",
+      "solution": "398271645725649318614385927861957234573412896942836571137528469259164783486793152"
+    },
+    {
+      "id": "cls_000022",
+      "name": "Classic \u2014 Medium",
+      "split": "test",
+      "rule_key": "classic",
+      "rules": [
+        "classic"
+      ],
+      "is_ood": false,
+      "difficulty": "medium",
+      "num_clues": 31,
+      "solved_by_logic_only": true,
+      "puzzle": "000970000060002004700800005370020506012005047000009200000097402100200009900504003",
+      "solution": "254973168863152794791846325379421586612385947485769231538697412147238659926514873"
+    },
+    {
+      "id": "cls_000018",
+      "name": "Classic \u2014 Hard",
+      "split": "test",
+      "rule_key": "classic",
+      "rules": [
+        "classic"
+      ],
+      "is_ood": false,
+      "difficulty": "hard",
+      "num_clues": 31,
+      "solved_by_logic_only": false,
+      "puzzle": "670010000305760280009030760000600352950300600000002400007920000100000020000500806",
+      "solution": "678214935315769284429835761741698352952347618863152479587926143196483527234571896"
+    },
+    {
+      "id": "cls_000024",
+      "name": "Classic \u2014 Extreme",
+      "split": "test",
+      "rule_key": "classic",
+      "rules": [
+        "classic"
+      ],
+      "is_ood": false,
+      "difficulty": "extreme",
+      "num_clues": 32,
+      "solved_by_logic_only": false,
+      "puzzle": "300860700060027835000010026006070000009206000180000600620040100000092500007000248",
+      "solution": "392865714461927835578314926256471389739286451184539672625748193843192567917653248"
+    },
+    {
+      "id": "diag_000021",
+      "name": "Diagonal (Sudoku-X) \u2014 Easy",
+      "split": "test",
+      "rule_key": "classic+diagonal",
+      "rules": [
+        "classic",
+        "diagonal"
+      ],
+      "is_ood": false,
+      "difficulty": "easy",
+      "num_clues": 40,
+      "solved_by_logic_only": true,
+      "puzzle": "705001249180000036640003801814070900070049010023000057307690124008000000091700600",
+      "solution": "735861249189427536642953871814375962576249318923186457357698124468512793291734685"
+    },
+    {
+      "id": "diag_000017",
+      "name": "Diagonal (Sudoku-X) \u2014 Hard",
+      "split": "test",
+      "rule_key": "classic+diagonal",
+      "rules": [
+        "classic",
+        "diagonal"
+      ],
+      "is_ood": false,
+      "difficulty": "hard",
+      "num_clues": 24,
+      "solved_by_logic_only": false,
+      "puzzle": "000800360960000008030070000000400730000000906000000401003000007750000092040002010",
+      "solution": "217895364965243178438176259186429735374518926592637481623981547751364892849752613"
+    },
+    {
+      "id": "king_000026",
+      "name": "Anti-King \u2014 Easy",
+      "split": "test",
+      "rule_key": "classic+anti_king",
+      "rules": [
+        "classic",
+        "anti_king"
+      ],
+      "is_ood": false,
+      "difficulty": "easy",
+      "num_clues": 40,
+      "solved_by_logic_only": true,
+      "puzzle": "000498600095071023100235789020709356000026004009800172710050000000064500540900000",
+      "solution": "237498615895671423164235789428719356371526894659843172716352948982164537543987261"
+    },
+    {
+      "id": "king_000027",
+      "name": "Anti-King \u2014 Hard",
+      "split": "test",
+      "rule_key": "classic+anti_king",
+      "rules": [
+        "classic",
+        "anti_king"
+      ],
+      "is_ood": false,
+      "difficulty": "hard",
+      "num_clues": 33,
+      "solved_by_logic_only": false,
+      "puzzle": "005000060460020509010000037506008102000002670090014000000079800009000740670480905",
+      "solution": "325897461467123589918546237546738192831952674792614358254379816189265743673481925"
+    },
+    {
+      "id": "knight_000020",
+      "name": "Anti-Knight \u2014 Easy",
+      "split": "test",
+      "rule_key": "classic+anti_knight",
+      "rules": [
+        "classic",
+        "anti_knight"
+      ],
+      "is_ood": false,
+      "difficulty": "easy",
+      "num_clues": 40,
+      "solved_by_logic_only": true,
+      "puzzle": "835704200120000090000125703300940100000000009091200837200470050074302900900568402",
+      "solution": "835794216127683594649125783368947125752831649491256837286479351574312968913568472"
+    },
+    {
+      "id": "knight_000009",
+      "name": "Anti-Knight \u2014 Hard",
+      "split": "test",
+      "rule_key": "classic+anti_knight",
+      "rules": [
+        "classic",
+        "anti_knight"
+      ],
+      "is_ood": false,
+      "difficulty": "hard",
+      "num_clues": 25,
+      "solved_by_logic_only": false,
+      "puzzle": "009704006006100730003506000000000600900000000610053000070800300000300007360000080",
+      "solution": "189734526526189734743526918438972651952618473617453892271845369895361247364297185"
+    },
+    {
+      "id": "hyper_000013",
+      "name": "Hyper (Windoku) \u2014 Easy",
+      "split": "test",
+      "rule_key": "classic+hyper",
+      "rules": [
+        "classic",
+        "hyper"
+      ],
+      "is_ood": false,
+      "difficulty": "easy",
+      "num_clues": 37,
+      "solved_by_logic_only": true,
+      "puzzle": "780693042300200758001008030008000000124000070900080010400029007590037460807006200",
+      "solution": "785693142369214758241758639658371924124965873973482516416529387592837461837146295"
+    },
+    {
+      "id": "hyper_000024",
+      "name": "Hyper (Windoku) \u2014 Hard",
+      "split": "test",
+      "rule_key": "classic+hyper",
+      "rules": [
+        "classic",
+        "hyper"
+      ],
+      "is_ood": false,
+      "difficulty": "hard",
+      "num_clues": 25,
+      "solved_by_logic_only": false,
+      "puzzle": "400000260008320400010000003000080020800500049000092700000200004000730010000009002",
+      "solution": "473958261658321497912647853197486325826573149534192786789215634265734918341869572"
+    },
+    {
+      "id": "ood_000005",
+      "name": "OOD: Diagonal + Anti-King \u2014 Easy",
+      "split": "test",
+      "rule_key": "classic+diagonal+anti_king",
+      "rules": [
+        "classic",
+        "diagonal",
+        "anti_king"
+      ],
+      "is_ood": true,
+      "difficulty": "easy",
+      "num_clues": 40,
+      "solved_by_logic_only": true,
+      "puzzle": "001802097065790000029406801008005400050300700972000130100927086000080200087560903",
+      "solution": "431852697865791342729436851318275469654319728972648135143927586596183274287564913"
+    },
+    {
+      "id": "ood_000050",
+      "name": "OOD: Diagonal + Anti-King \u2014 Hard",
+      "split": "test",
+      "rule_key": "classic+diagonal+anti_king",
+      "rules": [
+        "classic",
+        "diagonal",
+        "anti_king"
+      ],
+      "is_ood": true,
+      "difficulty": "hard",
+      "num_clues": 28,
+      "solved_by_logic_only": false,
+      "puzzle": "000691000007400020951000000070500006029036078610000000000004060046002000100900002",
+      "solution": "482691537367458921951273684873549216529136478614827359295714863746382195138965742"
+    }
+  ]
+}

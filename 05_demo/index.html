@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Diffusion Sudoku · C++20 Inference</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="title">Diffusion Sudoku</span>
+      <span class="engine-meta" id="engine-meta">C++20 · connecting…</span>
+    </div>
+
+    <div class="top-actions">
+      <label class="sr-only" for="preset-select">Puzzle preset</label>
+      <select id="preset-select" class="select">
+        <option value="">Loading puzzles…</option>
+      </select>
+      <button type="button" class="btn-solid" id="btn-solve">Solve</button>
+    </div>
+
+    <div class="top-right">
+      <div class="seg" role="group" aria-label="View mode">
+        <button type="button" class="seg-btn is-active" data-view="compare" aria-pressed="true">Compare</button>
+        <button type="button" class="seg-btn" data-view="vs_llm" aria-pressed="false">vs LLM</button>
+        <button type="button" class="seg-btn" data-view="masked" aria-pressed="false">Masked</button>
+        <button type="button" class="seg-btn" data-view="continuous" aria-pressed="false">DDPM</button>
+      </div>
+      <button type="button" class="btn-text icon-btn" id="btn-theme" title="Cycle theme (Auto / Light / Dark)" aria-label="Theme: Auto">
+        ◐
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="canvas" aria-label="Sudoku diffusion workspace">
+      <div class="boards is-compare" id="boards">
+        <div class="board-col" id="col-primary">
+          <div class="board-head">
+            <span class="board-name" id="name-primary">Masked-DiT</span>
+            <span class="board-stat" id="stat-primary">Ready</span>
+          </div>
+          <div class="sudoku-grid" id="grid-primary" role="grid" aria-label="Primary Sudoku grid"></div>
+        </div>
+
+        <div class="board-col" id="col-secondary">
+          <div class="board-head">
+            <span class="board-name" id="name-secondary">Continuous-DDPM</span>
+            <span class="board-stat" id="stat-secondary">Ready</span>
+          </div>
+          <div class="sudoku-grid" id="grid-secondary" role="grid" aria-label="Secondary Sudoku grid"></div>
+        </div>
+
+        <div class="board-col" id="col-llm" hidden>
+          <div class="board-head">
+            <span class="board-name" id="name-llm">Frontier LLM</span>
+            <span class="board-stat" id="stat-llm">Ready</span>
+          </div>
+          <div class="sudoku-grid" id="grid-llm" role="grid" aria-label="Frontier LLM Sudoku grid"></div>
+        </div>
+      </div>
+
+      <div class="playback-bar" aria-label="Trajectory playback">
+        <div class="transport">
+          <button type="button" class="btn-text" id="btn-play" disabled aria-label="Play or pause">▶</button>
+          <button type="button" class="btn-text" id="btn-prev" disabled aria-label="Previous step">‹</button>
+          <button type="button" class="btn-text" id="btn-next" disabled aria-label="Next step">›</button>
+        </div>
+
+        <label class="sr-only" for="scrubber">Diffusion step</label>
+        <input type="range" id="scrubber" class="scrubber" min="0" max="0" value="0" disabled>
+
+        <span class="step-readout" id="step-readout">0 / 0 · t=1.00</span>
+
+        <div class="seg seg-quiet" role="group" aria-label="Heatmap overlay">
+          <button type="button" class="seg-btn is-active" data-overlay="clean" aria-pressed="true">Clean</button>
+          <button type="button" class="seg-btn" data-overlay="confidence" aria-pressed="false">Conf</button>
+          <button type="button" class="seg-btn" data-overlay="entropy" aria-pressed="false">Entr</button>
+          <button type="button" class="seg-btn" data-overlay="errors" aria-pressed="false">Err</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="rail" aria-label="Rules, sampler, and cell inspector">
+      <section class="rail-sec">
+        <div class="sec-head">
+          <h2>Rules</h2>
+          <span class="quiet-note" id="clue-note">0 clues</span>
+        </div>
+        <div class="check-grid" id="rule-checks">
+          <label class="check"><input type="checkbox" value="diagonal"><span>Diagonal (X)</span></label>
+          <label class="check"><input type="checkbox" value="anti_king"><span>Anti-King</span></label>
+          <label class="check"><input type="checkbox" value="anti_knight"><span>Anti-Knight</span></label>
+          <label class="check"><input type="checkbox" value="hyper"><span>Hyper (4 boxes)</span></label>
+        </div>
+        <div class="inline-actions">
+          <button type="button" class="btn-line" id="btn-edit" aria-pressed="false">Edit</button>
+          <button type="button" class="btn-line" id="btn-validate">Validate</button>
+          <button type="button" class="btn-line" id="btn-reset">Reset</button>
+          <button type="button" class="btn-line" id="btn-clear">Clear</button>
+        </div>
+        <p class="notice" id="notice-line" aria-live="polite"></p>
+      </section>
+
+      <section class="rail-sec">
+        <div class="sec-head">
+          <h2>Sampler</h2>
+          <span class="quiet-note" id="ood-note" hidden>OOD rules</span>
+        </div>
+        <div class="form-rows">
+          <label class="row-field">
+            <span>Steps</span>
+            <select id="steps-select" class="select-sm">
+              <option value="8">8</option>
+              <option value="16">16</option>
+              <option value="32" selected>32</option>
+              <option value="64">64</option>
+            </select>
+          </label>
+          <label class="row-field">
+            <span>Strategy</span>
+            <select id="strategy-select" class="select-sm">
+              <option value="margin" selected>Margin</option>
+              <option value="confidence">Confidence</option>
+              <option value="entropy">Entropy</option>
+              <option value="random">Random</option>
+            </select>
+          </label>
+          <label class="row-field">
+            <span>Guidance</span>
+            <input type="checkbox" id="guidance-check">
+          </label>
+        </div>
+      </section>
+
+      <section class="rail-sec">
+        <div class="sec-head">
+          <h2 id="cell-title">Cell R1C1</h2>
+          <span class="quiet-note" id="cell-meta">Clue · 20 peers</span>
+        </div>
+        <div class="prob-bars" id="prob-bars" aria-label="Digit probabilities 1 to 9"></div>
+        <ul class="conflict-list" id="cell-conflicts" hidden></ul>
+      </section>
+
+      <section class="rail-sec">
+        <div class="sec-head">
+          <h2>Frontier LLM</h2>
+          <span class="quiet-note" id="llm-status-note">Optional</span>
+        </div>
+        <div class="form-rows">
+          <label class="row-field">
+            <span>Provider</span>
+            <select id="llm-provider-select" class="select-sm">
+              <option value="gemini" selected>Gemini 2.5 Flash</option>
+              <option value="openai">OpenAI</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="local">Local (LM Studio)</option>
+              <option value="custom">Custom endpoint</option>
+            </select>
+          </label>
+          <label class="row-field" id="llm-url-row" hidden>
+            <span>URL</span>
+            <input type="url" id="llm-url-input" class="input-sm" spellcheck="false" autocomplete="off" placeholder="https://.../v1">
+          </label>
+          <label class="row-field">
+            <span>Model</span>
+            <input type="text" id="llm-model-input" class="input-sm" value="gemini-2.5-flash" spellcheck="false" autocomplete="off">
+          </label>
+          <label class="row-field">
+            <span>API Key</span>
+            <input type="password" id="llm-key-input" class="input-sm" autocomplete="off" placeholder="Paste key or use env">
+          </label>
+        </div>
+      </section>
+
+      <details class="rail-details" id="llm-raw-details">
+        <summary>LLM Raw Output</summary>
+        <div class="details-body">
+          <pre class="llm-raw" id="llm-raw-pre">No LLM run yet.</pre>
+        </div>
+      </details>
+
+      <details class="rail-details">
+        <summary>Grid String &amp; Keys</summary>
+        <div class="details-body">
+          <div class="str-row">
+            <input type="text" id="grid-str-input" class="input-mono" maxlength="81" spellcheck="false" autocomplete="off" aria-label="81-character grid string">
+            <button type="button" class="btn-line" id="btn-load-str">Load</button>
+            <button type="button" class="btn-line" id="btn-copy-str">Copy</button>
+          </div>
+          <p class="keys-note">
+            Click cell + <code>1–9</code> / <code>Backspace</code> to edit · Arrows move · <code>Space</code> Play · <code>[</code> / <code>]</code> Step
+          </p>
+        </div>
+      </details>
+    </aside>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
